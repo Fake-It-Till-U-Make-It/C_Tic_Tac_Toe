@@ -1,4 +1,4 @@
-# C_Tic_Tac_Toe_Project
+# C_Tic_Tac_Toe
 by pair
 
 ## Gotta make a todo list first
