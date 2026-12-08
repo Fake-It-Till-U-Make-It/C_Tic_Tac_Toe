@@ -1,0 +1,118 @@
+just a draft
+
+I. objectif
+    - dev jeu tictactoe complet
+    - jouable : a ou 2 joueurs
+    - langage C 
+    - console
+    - conception : jeu fonctionnel
+    - ecrire un code qu on comprend 
+    - savoir expliquer nos choix
+
+
+
+FIRST STEP / PIC
+    - title
+    - scores X / O 
+    - Matchs nuls
+    - Nombre de coups /9
+    - Joueur joue positions x;y
+    - Annoncer victoire si isset
+    - Annonce de tour
+    - verif si position ajoutée entre 1 et 3 (-1)
+    - pas d animations pour le moment (not possible in 4 days)
+
+FONCTIONNALITES OBLIGATOIRES/ s y baser pour faire les fonctions apres 
+
+    I . MENU PRINCIPAL
+
+        - lancer le programme
+        - afficher un menu , choix entre :
+            - J1 VS J2 (2 joueurs)
+            - J1 VS ORDI (1 joueur)
+            - quitter le programme [functionc on how to quit the program ?]
+        - there s gonna be an input from user here (we ll make them input number)
+        - possibility of invalid choice (message d erreur)
+
+    II . INITIALISATION DES JOUEURS :
+        
+        - nouvelle partie 
+        - demander noms des 2 joueurs (si 2 joueurs) / du joueur (si 1 joueur)
+        - nom predefini pour ordi 
+        - stocker les noms dans tableau de caracteres (1 word only)
+        - attribuer un symbole par joueur : X / O
+        - Initialiser grille de jeux vide
+        - Choix aléatoire du joueur qui commence
+            - a chaque nouvelle partie 
+            - no matter the mode 
+
+    III . REPRESENTATION ET AFFICHAGE DE LA GRILLE 
+
+        - 3 lignes / 3 colonnes : 9 cases
+        - we re gonna use 2D : tab[3][3]
+        - pour chaque case , distinguer :
+            - vide 
+            - occupée par X 
+            - occupée par O 
+        - val stockées pas forcément = symboles affichés 
+        - au début de chaque partie : 
+            - 9 cases vides 
+            - afficher tab avant le 1er tour
+            - afficher apres chaque coup valide (last one in too)
+
+    IV . TOURS DE JEU ET COORDONNEES
+        
+        - Joueurs placent symbole à tour de role
+        - Indiquer le nom et le symbole du joueur dont c'est le tour 
+
+        - si joueur HUMAIN :
+            - demander X entre 1 et 3 (on ligne)
+            - demander Y entre 1 et 3 (on colonne)
+            - minus 1 for the tab calculs
+            - changement de JOUEUR :
+                - apres COUP VALIDE seulement 
+                - et si partie non terminée
+
+    V . VERIFICATION DES SAISIES
+
+        - AVANT MODIF GRILLE
+        - verifier que le coup est autorisé
+            - case non occupée 
+            - coordonnées comprises entre 1 et 3 (minus 1)
+            - coordonnées hors limites (uniquement nb entre 1 et 3 sinon msg d erreur)
+        - sinon msg d erreur  
+        - reessayer sans modifier la grille si erreur
+
+    VI . CONDITIONS DE VICTOIRE 
+        
+        - victoire si : 
+            - aligner trois symboles egaux _ , | , / , \
+            - verifier les 8 alignements gagnants possibles APRES CHAQUE COUP VALIDE
+                - 3 lignes 
+                - 3 colonnes 
+                - 2 diagonales
+            - applicable sur X et O
+        - apres victoire : 
+            - afficher grille finale
+            - annoncer le nom du gagnant 
+            - mettre fin a la partie
+
+    VII . MATCH NUL ET NOUVELLE PARTIE 
+
+        - Si : 
+            - 9 cases remplies
+            - et aucun gagnant 
+                - match nul
+                - annoncer le match nul 
+                - revenir au menu principal (comme apres une victoire)
+
+    VIII . MODE SOLO : J1 VS ORDI 
+
+        2 VERSIONs : 
+            - V1 : ORDI aleatoire 
+                - choix de case aléatoire par ordi lors de son tour
+                - no intelligence, no logic
+            - V2 : ORDI stratégique
+                - ordi prend des decisions en fonction de l etat de la grille
+
+                - check how to implement that thing TT (last thing to do)

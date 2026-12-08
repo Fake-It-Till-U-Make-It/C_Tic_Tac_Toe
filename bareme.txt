@@ -1,0 +1,34 @@
+GRILLE (2)
+    - representation 
+    - initialisation 
+    - affichage 
+
+COUPS (4)
+    - coordonnées
+    - alternance
+    - validation
+    - protection des cases occupées
+
+REGLES (4)
+    - detection de victoires
+    - detection de match nuls 
+    - fin de partie 
+
+OTHERS AFFI (2)
+    - menu
+    - noms
+    - nouvelle partie 
+    - tirage au sort de qui commence
+
+MODE SOLO V1 (1)
+    - adv aleatoire
+
+MODE SOLO V2 (4)
+    - adv strategique 
+
+QUALITE DU CODE (3)
+    - fonctions
+    - lisibilité
+    - organisation 
+
+TOTAL
