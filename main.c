@@ -7,66 +7,70 @@ int main()
 {
     printf("Hellow ~\n");
 
-    // print the title of the game
+    
 
+    // ENTREE PROGRAMME
 
+    // afficher menu
 
-
-    // menu to chose game mode
-
-
-
-
-    // once game mode is chosen
-
-    // input player 1 /& 2 name
-
-    // link players to symbol
+    // choisir mode
 
 
 
 
 
-    // commencer une partie de jeu
 
-    // chose random starter player
+    // INITIALISATION
 
-    // player input coordonnées de case
+    // initialiser joueurs
 
-    // verify if it s valid 
-        // case vide
-        // case taken by X / O 
-        // message d erreur if so
-        // else add right symbol in case
+    // initialiser grille
 
-    // verify if symbol align
+    // choisir premier joueur 
+
+
+
+
+
+
+    // GAME LOOP
+
+    // afficher grille
+
+    // afficher tour
+
+    // demander coordonnees 
+    // jouer ordinateur
+
+    // verifier coordonnees
+
+    // verifier case libre
+
+    // jouer coup
+
+    // verifier victoire
+
+    // verifier match null
+
+    // changer joueur (si ca continue)
 
     
-    // verifier if symbol align 
 
-    // next player goes on
 
-    // player input coordonnées de case
 
-    // verify if it s valid 
-        // case vide
-        // case taken by X / O 
-        // message d erreur if so
-        // else add right symbol in case
 
-    // afficher tableau
 
-    // verifier if symbol align 
+    // FIN DE PARTIE
 
-    // this goes on /9 times
+    // afficher resultat 
 
-    // if there is a gagnant
+    // mettre a jour score
 
-        // afficher le tableau
-        // afficher le gagnant
+    // retour menu principal
 
-    // if /9 times done and no winner 
-        // match null
-    
+
+
+
+
     return 0;
 }
