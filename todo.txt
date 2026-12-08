@@ -2,7 +2,7 @@ just a draft
 
 I. objectif
     - dev jeu tictactoe complet
-    - jouable : a ou 2 joueurs
+    - jouable : a 1 ou 2 joueurs
     - langage C 
     - console
     - conception : jeu fonctionnel
