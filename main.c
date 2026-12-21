@@ -2,6 +2,7 @@
 #include "functions_hari.h"
 #include "functions_uli.h"
 #include "draft_for_func.h"
+#include "functions.c"
 
 int main()
 {
