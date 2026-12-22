@@ -188,3 +188,140 @@ void computer_move_smart(char board[3][3], char symbol)
 {
     
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+void play_game(int mode)
+{
+
+    // initialisation des choses dont on aura besoin 
+
+    char board[3][3] ; // le ableau ou on va jouer
+    char name1[50] ;  // nom de j1
+    char name2[50] ;  // nom de j2
+    int cases[2]; // cases[0] = ligne ; cases[1] = colonne
+    char current_symbol ; 
+    int tour; // tour = 0 -> joueur 1 ; tour = 1 -> joueur 2 ou ordi
+
+
+    // demander les noms des joueurs 
+    if (mode == 2)
+    {
+        // un scanf d un tab de char n a pas besoin de & (need to know why)
+        printf("Nom du joueur 1 (symbole = X): \n");
+        scanf("%s", name1); 
+
+
+        printf("Nom du joueur 2 (symbole = O): \n");
+        scanf("%s", name2);
+    }else
+    {
+        printf("Your name ~ (X) :\n");
+        scanf("%s", name1);
+        strcpy(name2, "Ordi"); // I still need to know if strcpy is better than a name2 = "Ordi"
+    }
+    
+    
+    
+    // initialiser la grille
+    init_board(board);
+
+    rand();
+
+    // tirage au sort sur qui commence
+    tour = rand() % 2;
+
+    if (tour == 0)
+    {
+        current_symbol = 'X';
+        printf("\n%s 's turn now ! (symbole X)\n", name1);
+    }else if (tour == 1)
+    {
+        current_symbol = 'O';
+        printf("\n%s 's turn now ! (symbole O)\n", name2);
+    }
+
+
+    // loop the turn
+    while (1)
+    {
+        
+        display_board(board);
+
+        // affiche qui joue 
+        if (tour == 0)
+        {
+            printf("Tour de %s (symbole : %c) \n", name1, current_symbol);
+        }else{
+            printf("Tour de %s (symbole : %c) \n", name2, current_symbol);
+        }
+
+
+        // coup du joueur ou de l ordi
+        if (mode == 1 && tour == 1) // si mode solo et tour de l ordi
+        {
+            computer_move(board, current_symbol); // ordi choisi sa case randomly
+        } else 
+        {
+            read_move(board, cases); // le joueur input les coordonnees de sa case
+
+            // place le symbole courant dans le board
+            int ligne_input = cases[0];
+            int colonne_input = cases[1];
+            board[ligne_input][colonne_input] = current_symbol;
+
+        }
+
+
+
+
+        // verifie la victoire
+        if (check_win(board, current_symbol) == 1)
+        {
+            display_board(board);
+
+            if (tour == 0)
+            {
+                printf("%s : a gagne ! \n", name1);
+            }else{
+                printf("%s : a gagne ! \n", name2);
+            }
+
+            break;
+            
+        }
+        
+        
+        // verifie le match null
+        if (is_full(board) == 1)
+        {
+            display_board(board);
+            printf("Match null !\n");
+            break;
+        }
+
+        // changer de joueur 
+        current_symbol = symbol_change(current_symbol);
+        tour = 1 - tour ; // passe de 0 a 1 ou de 1 a 0
+        
+
+    } 
+    
+}
