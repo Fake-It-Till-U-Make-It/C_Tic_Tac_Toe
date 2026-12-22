@@ -45,3 +45,61 @@ void read_move(char board[3][3], int cases[2]) // demande un coup au joueur, ver
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+int check_win(char board[3][3], char symbol) // dit si un symbole a gagné
+{
+
+
+    // verifier les 3 lignes 
+
+    for (int i = 0; i < 3; i++)
+    {
+        if (board[i][0] == symbol && board[i][1] == symbol && board[i][2] == symbol)
+        {
+            return 1;
+        }
+    }
+
+    // verif les 3 colonnes 
+
+    for (int j = 0; j < 3; j++)
+    {
+        if (board[0][j] == symbol && board[1][j] == symbol && board[2][j] == symbol)
+        {
+            return 1;
+        }
+    }
+
+    // diagonale haut gauche - bas droite 
+
+    if (board[0][0] == symbol && board[1][1] == symbol && board[2][2] == symbol)
+    {
+        return 1;
+    }
+
+    // diagonalle haut droite - bas gauche 
+    if (board[0][2] == symbol && board[1][1] == symbol && board[2][0] == symbol)
+    {
+        return 1;
+    }
+    
+    
+
+    // retourne 1 si gagne , 0 sinon
+    return 0;
+
+}
