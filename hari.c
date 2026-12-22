@@ -165,3 +165,26 @@ void computer_move(char board[3][3], char symbol) // choist le coup de l ordi
         printf("L ordinateur joue en %i %i\n", ligne+1, colonne+1);
     }
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+void computer_move_smart(char board[3][3], char symbol)
+{
+    
+}
