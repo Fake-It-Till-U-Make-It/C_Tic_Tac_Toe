@@ -70,3 +70,33 @@ char symbol_change(char current_symbol)
     
     return new_symbol;
 }
+
+
+
+
+
+
+
+
+
+
+int is_full(char board[3][3]) // di si la grille est pleine (match null)
+{
+
+    // verif si tt les cases sont occupées 
+
+    for (int i = 0; i < 3; i++)
+    {
+        for (int j = 0; j < 3; j++)
+        {
+            if (board[i][j] == ' ') // s il reste une case vide
+            {
+                return 0;
+            }
+            
+        }
+        
+    }
+    return 1;
+
+}
