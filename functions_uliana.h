@@ -1,5 +1,3 @@
-<stdio.h>
-
 char symbol_change(char current_symbol)
 {
     char new_symbol;
