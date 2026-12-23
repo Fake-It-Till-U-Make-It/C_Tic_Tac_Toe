@@ -1,0 +1,233 @@
+
+[ULIANA]
+
+void init_board(char board[3][3])
+    - remplit la grille de cases de la table avec des ' ' (du char)
+    - faut savoir expliquer ce que fait la boucle du coup
+
+
+
+[ULIANA]
+
+void display_board(char board[3][3])
+    - sert a afficher le board 
+    - je l ai quand meme deja commenté psq j ai aussi peur d oublier comment ca fonctionne si j regarde pas apres 2 semaines XD
+    - j expliquerai sur teams si jamais c est pas encore clair
+
+
+
+
+
+[HARI]
+void read_move(char board[3][3], int cases[2])
+    - ok ici on a une fonction a +~ étapes ... explanation ci dessous
+    - la fonction a besoin du board en input , et d une table cases qui a 2 places
+    - les inputs : 
+        - le board , ca en a besoin c est evident psq c est la qu on joue
+        - la table cases[2] :
+            - on en a besoin pour stocker les coordonnees li,co de la case choisie par le joueur
+    - ce qui se fait dedans :
+        - initialisation de variables li et co 
+        - initialisation de variable valide :
+            - ce sera pour verifier si les coordonnees de case insérées par le joueur sont valides ou non
+            - valide = 1 : si valide
+            - valide = 0 : si pas valide
+        - donc d abord :
+            - the player is asked to input li and co one by one
+            - then verif is done through a loop do while (it has to be executed at least once, that s why)
+                - conditions of verif ok : (valide = 1 a la fin si ...)
+                    - si les coordonnees sont entre 1 et 3
+                    - si case vide 
+                    - j ai pas ajouté de verif pour si le player input une lettre ...
+        - next , insertion des coordonnees dans cases[0]
+            - ici attention 
+            - cases[0] = li - 1 car ...
+                - li entre 1 et 3 , alors que les coordonnees valent -1 par rapport a ce que le player input
+                - c est pour ca qu on a li-1 au lieu de li
+            - donc indice 0 pour ligne et indice 1 pour colonne 
+        
+
+
+
+
+[ULIANA]
+
+char symbol_change(char current_symbol)
+    - ca demande le current_symbol
+    - swap a l autre symbol 
+    - retourne le nouveau symbol 
+    - X devient O et inversement
+    - ca servira dans la partie apres ;) (this thing doesn t like wink XD)
+
+
+
+
+[HARI]
+
+int check_win(char board[3][3], char symbol)
+    - demande le board en input 
+    - demande egalement le symbol en input (X ou O)
+    - les boucles needed (verifications des conditions séparement)
+        - verification des 3 lignes 
+            - condition : board[i][0] == symbol && board[i][1] == symbol && board[i][2] == symbol
+            - si meme symbol dans chaque colonne de la ligne i
+            - retourne 1 : un win a été détecté !
+
+        - verif des 3 colonnes (meme boucle que pour les 3 lignes, mais on swap seulement l indice de boucle et les nombres fixés)
+            - condition : board[0][j] == symbol && board[1][j] == symbol && board[2][j] == symbol
+            - si meme symbol dans chaque ligne de la colonne j 
+            - retourne 1 : win detecte
+
+    - les autres cas de win où on n a pas utilisé de boucle 
+        - la diagonale haut gauche - bas droite 
+            - si meme symbol dans les cases formant une diagonale dans ce sens 
+            - return 1
+            - inconvenient de cette methode : elle n est pas dynamique 
+
+        - la diagonale haut droite - bas gauche 
+            - si meme symbol dans les cases formant une diagonale dans ce sens 
+            - return 1
+            - inconvenient de cette methode : elle n est pas dynamique 
+
+    - si aucun win trouvé parmi les verif ci dessus 
+        - return 0
+
+
+
+
+
+
+[ULIANA]
+int is_full(char board[3][3])
+    - a juste besoin du board 
+    - fait un for loop in for loop 
+        - verifie si dans la case c est ' ' ou autre 
+        - return 0 si ' '
+        - sinon return 1
+
+
+
+
+[HARI]
+void computer_move(char board[3][3], char symbol)
+    - a besoin du board 
+    - a besoin du symbol qu il est sensé mettre dans la case où jouer
+    - ce qui s y fait :
+        - crée une table 2D pour stocker les cases vides et leur coordonnees (li,co) [peut etre a reexpliquer sur teams jic]
+        - initialise une variable compteur de cases vides
+        - un for loop in for loop pour rechercher toutes les cases vides 
+            - si une case est vide 
+                - on l ajoute a la table 2D initialisée ci dessus avec ses coordonnees li et co
+                - on ++ le compteur de cases vides 
+
+        - si il existe des cases vides dans le board 
+            - l ordi choisi randomly parmis les cases vides
+            - on en prend les coordonnees 
+            - on place le symbol joué par l ordi à ces coordonnees
+            - un petit printf pour marquer q ca a marché XD
+
+
+
+
+
+
+
+
+
+[HARI]
+
+void play_game(int mode)
+    - la boucle du jeu 
+    - ca demande le mode de jeux pour savoir si 2 joueurs, ou J1 VS ordi
+    - ca va etre long TT 
+
+    - initialiser tout ce dont on aura besoin 
+        - le tableau morpion (board 2D)
+        - une variable de chaine de char chacun pour les joueurs (leur nom 030) 
+        - un variable char pour le symbol en utilisation 
+        - un int tour 
+            - si tour = 0 , J1
+            - si tour = 1 , J2 ou ordi 
+            - sera utilisé pour un swap a la fin de la boucle si partie non temrinée
+
+    - si mode == 2 / si mode 2 joueurs 
+        - les joueurs inserent leurs noms respectifs 
+        - on leur attribue un symbole
+    - si non / si mode J1 VS Ordi 
+        - J1 input son nom , name2 sera direct pour "Ordi"
+
+    - initialisation du board (on utilise la fonction qu on a créé ci dessus)
+
+    - un ptit rand() [au cas où ca aura servi a qqc psq pendant les tests on a obtenu la mem chose presque tout le temps]
+    
+    - on randomise qui commence entre les 2 joueurs (J1 ou J2/ordi)
+
+    - si tour de J1 
+        - on implemente le symbole utilisé pour J1
+        - petit printf pour en informer J1
+    - si tour de J2/ordi
+        - implementation de son symbole 
+        - petit printf pour lui en informer 
+
+    - loop de turn 
+    - je savais pas quoi mettre en condition , just while true TT cuz I needed a loop 
+        - afficher le board 
+        - afficher qui joue en fonction de la valeur de tour (0/1) donc un if : condiiton 
+            - si mode J1 vs Ordi ET tour de l ordi 
+                - utiiliser la fonction computer_move : reservé aux moves de l ordi
+            - sinon 
+                - fonction read_move : le joueur input les coordonnees de sa case 
+                - placer les symbole du joueur dans le board 
+
+        - verifier s y a une victoire 
+        - si check_win == 1 
+            - on affiche le board 
+            - on felicite le gagnany ! ~~ 
+            - on break la boucle (terminer le while forcing)
+
+        - verifier s y a match null 
+        - fonction is_full
+        - si is_full == 1 (si le board est full)
+            - afficher que le match est null
+            - break the loop !
+
+        - toujours dans mon loop while 
+        - si match non null et encore aucun gagnant 
+            - changer de symbole : symbol_change
+            - changer le tour (passe de 0 a 1 et inversement selon le cas)
+
+
+
+
+
+
+[ULIANA]
+void menu()
+- un int pour les choix 
+- une boucle qui incluera tout le jeux 
+- tant que le joueur ne decide pas de quitter (choix != 3)
+    - pretty affichages TT pour pas avoir mal aux yeux
+    - le joueur choisis le mode qu il veut 
+    - if else des choix 
+        - si 1 : fonction pour mode 2 joueurs play_game(2)
+        - si 2 : fonction pour mode 1 joueur vs ordi play_game(1)
+        - si 3 : quitter / break ;
+        - sinon (autres cas d input) : invalide
+
+
+
+
+
+============================================================================================================================================================================================
+
+
+
+
+
+
+DANS MAIN 
+
+
+un petit rand 
+
+juste la fonction menu() qui fait tout le job apres 

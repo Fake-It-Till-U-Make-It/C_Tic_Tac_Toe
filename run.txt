@@ -1,0 +1,18 @@
+POUR COMPILER
+
+
+
+ecrire les commandes suivantes dans l ordre sur le terminal VSC 
+
+les commandes :
+
+gcc main.c uliana.c hari.c -o morpion
+
+./morpion
+
+
+
+// it worked on our side so it should work on any other computers if it has a gcc ...
+// this is the gcc we had just in case it might be needed ... (check the .exe file)
+// it s just its name though , downloaded directly online : msys2-x86_64-20261216.exe
+

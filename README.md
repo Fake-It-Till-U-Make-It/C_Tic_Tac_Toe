@@ -1,17 +1,20 @@
 # C_Tic_Tac_Toe
 by pair
 
+### To Check which functions we used
 
-Not to forget :
-    - ToDo List
-    - Comments in code (functions, line if needed , and so on ...)
-    - File to help users compile the project
-    - modifying ToDO List when things are done
-    - Testing after each feature input 
+    #### Go to morpion.h first
+    
+### Where are the functions full code ?
 
-Rq * first hello test worked with the commands :
-    - gcc main.c -o main.exe
-    - ./main.exe
+    #### in files : hari.c and uliana.c
 
+### How to compile and run the project ?
+
+    #### Check the file run.txt (might need a gcc and vsc bcs that s how it worked for us ...)
+
+### NB
+
+    #### The full ToDo is either on the project linked to this repository or in the file liste-functions.txt ^^
 
 
