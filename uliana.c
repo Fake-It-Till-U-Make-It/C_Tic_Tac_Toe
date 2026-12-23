@@ -100,3 +100,58 @@ int is_full(char board[3][3]) // di si la grille est pleine (match null)
     return 1;
 
 }
+
+
+
+
+
+
+
+
+
+
+void menu()
+{
+    int choix ;
+
+    do
+    {
+        
+        printf("\n=====================\n");
+
+        printf("     MORPION\n");
+
+        printf("=====================\n");
+
+        printf("Menu - Faites votre choix :\n");
+
+        printf("\n=====================\n");
+
+        printf("1. Joueur contre joueur\n");
+        printf("2. Joueur contre ordi\n");
+        printf("3. Quitter\n");
+
+        printf("\n=====================\n");
+
+        printf("Votre choix ;) ~\n");
+
+        scanf("%i", &choix);
+
+        if (choix == 1)
+        {
+            play_game(2); // mode 2 joueurs (les nb ont swappé , mais un peu la flemme de chercher a quelle ligne j ai mis if mode == 1 et ou 2 dans la fonction play_game donc ... TT)
+        }else if (choix == 2)
+        {
+            //printf("Mode solo pas encore pret , \non l'ajoutera juste apres ^^\n");
+            
+            play_game(1); // mode solo
+        }else if (choix == 3)
+        {
+            printf("Bye byyye ~~~!\n");
+            break;
+        }else{
+            printf("Choix invalide , reessaie 030\n");
+        }
+    } while (choix != 3);
+
+}
