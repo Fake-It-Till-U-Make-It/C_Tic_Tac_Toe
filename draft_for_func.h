@@ -97,7 +97,7 @@
 
 // jouerOrdinateur()
 // gerer le tour de l ordi
-// ajouter le fait que l ordi reesaie si case prise (maybe just add the verif thingafter this but yeah TT)
+// ajouter le fait que l ordi reesaie si case prise (maybe just add the verif thing after this but yeah TT)
 
 // genererCoupAleatoire()
 // generer coordonnees randoms entre les cases
