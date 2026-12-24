@@ -10,6 +10,5 @@ int main()
     // menu du jeux
     menu();
 
-
     return 0;
 }
