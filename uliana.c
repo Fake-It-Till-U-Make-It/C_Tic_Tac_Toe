@@ -128,7 +128,8 @@ void menu()
         printf("\n=====================\n");
 
         printf("1. Joueur contre joueur\n");
-        printf("2. Joueur contre ordi\n");
+        printf("2. Joueur contre ordi (aleatoire V1)\n");
+        printf("4. Joueur contre ordi (algo V2)\n");
         printf("3. Quitter\n");
 
         printf("\n=====================\n");
@@ -149,7 +150,13 @@ void menu()
         {
             printf("Bye byyye ~~~!\n");
             break;
-        }else{
+        }else if (choix == 4)
+        {
+            printf("Vous allez jouer contr un ordi 'intelligent' \n");
+            printf("Working on it.\n");
+            break;
+        }else 
+        {
             printf("Choix invalide , reessaie 030\n");
         }
     } while (choix != 3);
