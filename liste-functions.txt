@@ -134,6 +134,66 @@ void computer_move(char board[3][3], char symbol)
 
 
 
+
+[HARI]
+
+void computer_move_smart(char board[3][3], char symbol)
+- a besoin du board 
+- a besoin du symbole de l ordi 
+- ne retourne rien mais effectue le tour de l ordi a la fin 
+- initialise : 
+    - lignes 
+    - colonnes
+    - opponent_symbol
+
+- opponent_symbol : O / X != ordi_symbol : X / O
+- CASES :
+    1. l ordi joue pour gagner
+        - boucle sur la grille pour faire le tour de chaque case
+            - si case vide 
+                - tenter de placer un coup dedans 
+                    - si ordi a un win avec ce coup 
+                        - on le garde 
+                    - sinon 
+                        - on remet ' '
+
+
+    2. l ordi joue pour bloquer le win de l opponent
+        - boucle sur la grille pour faire le tour de chaque case
+            - si case vide 
+                - tenter de placer un coup dedans par l opponent
+                    - si opponent a un win avec ce coup 
+                        - on fait placer un coup dedans par l ordi
+                        - on garde ce coup 
+                    - sinon 
+                        - on remet ' '
+
+
+    3. l ordi place son coup au milieu de la grille
+        - le milieu de la grille coordonnees : 1,1 de la matrice 
+
+
+    4. l ordi place son coup sur l un des coins de la grille 
+        - utilisé chaque coordonnees sur les 4 coins de la grille 
+        - stocké ces coordonnees 
+        - did a loop to go through all the coins de la grille
+            - for each coin de coins 
+                - si ' '
+                    - l ordi y joue un tour 
+
+
+    5. si aucun des cas ci dessus ne sont possible, il choisit un coup random 
+        - juste re utiliser la fonction ordi V1 
+
+
+
+
+
+
+
+
+
+
 [HARI]
 
 void play_game(int mode)
