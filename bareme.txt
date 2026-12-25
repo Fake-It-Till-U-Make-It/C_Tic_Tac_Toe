@@ -1,34 +1,34 @@
 GRILLE (2)
-    - representation 
-    - initialisation 
-    - affichage 
+    - representation OK
+    - initialisation OK
+    - affichage OK
 
 COUPS (4)
-    - coordonnées
-    - alternance
-    - validation
-    - protection des cases occupées
+    - coordonnées OK
+    - alternance OK
+    - validation OK
+    - protection des cases occupées OK
 
 REGLES (4)
-    - detection de victoires
-    - detection de match nuls 
-    - fin de partie 
+    - detection de victoires OK 
+    - detection de match nuls OK
+    - fin de partie OK
 
 OTHERS AFFI (2)
-    - menu
-    - noms
-    - nouvelle partie 
-    - tirage au sort de qui commence
+    - menu OK 
+    - noms OK 
+    - nouvelle partie (Not exactly)
+    - tirage au sort de qui commence (OK)
 
 MODE SOLO V1 (1)
-    - adv aleatoire
+    - adv aleatoire OK
 
 MODE SOLO V2 (4)
-    - adv strategique 
+    - adv strategique (Not the minimax algo but OK)
 
 QUALITE DU CODE (3)
-    - fonctions
-    - lisibilité
-    - organisation 
+    - fonctions (OK)
+    - lisibilité (_)
+    - organisation (_)
 
 TOTAL
