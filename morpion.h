@@ -40,7 +40,7 @@ void read_move(char board[3][3], int cases[2]);
 int check_win(char board[3][3], char symbol);
 void computer_move(char board[3][3], char symbol);
 void computer_move_smart(char board[3][3], char symbol);
-void play_game(int mode);
+void play_game(int mode, int ordi_level);
 
 
 

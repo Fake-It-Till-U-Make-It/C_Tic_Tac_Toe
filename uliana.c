@@ -58,7 +58,7 @@ void display_board(char board[3][3])
 
 char symbol_change(char current_symbol) 
 {
-    char new_symbol;
+    char new_symbol = current_symbol;
 
     if (current_symbol == 'X')
     {
@@ -109,7 +109,7 @@ int is_full(char board[3][3]) // di si la grille est pleine (match null)
 
 
 
-
+// Affiche le menu principal et gère les choix de l'utilisateur
 void menu()
 {
     int choix ;
@@ -128,9 +128,9 @@ void menu()
         printf("\n=====================\n");
 
         printf("1. Joueur contre joueur\n");
-        printf("2. Joueur contre ordi (aleatoire V1)\n");
-        printf("4. Joueur contre ordi (algo V2)\n");
-        printf("3. Quitter\n");
+        printf("2. Joueur contre ordi (aléatoire V1)\n");
+        printf("3. Joueur contre ordi (algo V2)\n");
+        printf("4. Quitter\n");
 
         printf("\n=====================\n");
 
@@ -140,25 +140,25 @@ void menu()
 
         if (choix == 1)
         {
-            play_game(2); // mode 2 joueurs (les nb ont swappé , mais un peu la flemme de chercher a quelle ligne j ai mis if mode == 1 et ou 2 dans la fonction play_game donc ... TT)
+            play_game(2, 0); // mode 2 joueurs (les nb ont swappé , mais un peu la flemme de chercher a quelle ligne j ai mis if mode == 1 et ou 2 dans la fonction play_game donc ... TT)
         }else if (choix == 2)
         {
             //printf("Mode solo pas encore pret , \non l'ajoutera juste apres ^^\n");
             
-            play_game(1); // mode solo
+            play_game(1, 1); // mode solo
         }else if (choix == 3)
         {
-            printf("Bye byyye ~~~!\n");
-            break;
+
+            play_game(1, 2);
+            
         }else if (choix == 4)
         {
-            printf("Vous allez jouer contr un ordi 'intelligent' \n");
-            printf("Working on it.\n");
+            printf("Bye byyye ~~~!\n");
             break;
         }else 
         {
             printf("Choix invalide , reessaie 030\n");
         }
-    } while (choix != 3);
+    } while (choix != 4);
 
 }
